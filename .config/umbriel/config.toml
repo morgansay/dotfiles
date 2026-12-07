@@ -13,7 +13,11 @@
 # Optional split configuration
 # https://docs.noctalia.dev/umbriel/configuration/#include
 [include]
-files = []
+files = [
+  "/usr/share/umbriel/effects/border/pulse/effect.toml",
+  "/usr/share/umbriel/effects/border/audio/effect.toml",
+  "/usr/share/umbriel/effects/window/scanlines/effect.toml",
+]
 
 [include.optional]
 files = ["noctalia.toml"]
@@ -27,7 +31,10 @@ QT_QPA_PLATFORMTHEME = "qt6ct"
 # https://docs.noctalia.dev/umbriel/configuration/#general
 #
 [general]
-autostart = ["noctalia", "foot"]
+autostart = [
+  "noctalia",
+  "/usr/lib/pam_kwallet_init",
+]
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 # xwayland_native_resolution = true
@@ -89,6 +96,10 @@ autostart = ["noctalia", "foot"]
 #
 [appearance.blur]
 radius = 3
+
+[appearance]
+border_width = 1
+# corner_radius = 0
 
 # Applications using ext_background_effect_v1 ask for blur on their own surface.
 # Set to false to ignore their requests by default; window rules can override it.
@@ -157,8 +168,9 @@ radius = 3
 # "Mod+Ctrl+E" = "effect-border-toggle"
 # "Mod+Alt+E" = "effect-border-reset"
 #
-# [effects]
+[effects]
 # border = "pulse"
+# window = "scanlines"
 # Draw the border on every decorated, non-urgent, non-fullscreen window, not
 # just the focused one (overview cards included).
 # border_unfocused = true
@@ -200,6 +212,9 @@ natural_scroll = true
 # [input.touchpad.gestures.four_finger]
 # up = "overview"
 # down = "overview_spread"
+
+[input.cursor]
+theme = "Bibata-Modern-Classic"
 
 # ==============================================================================
 # Global shortcut overrides use exact application and shortcut IDs.
